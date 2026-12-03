@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">Dinesh Sandilyan — Cloud and DevOps Engineer</title>
+<desc id="desc">Animated dark navy cloud engineering banner with glowing cyan, blue and amber accents.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080d1b"/><stop offset=".55" stop-color="#101c34"/><stop offset="1" stop-color="#07121f"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#ff9d2e"><animate attributeName="stop-color" values="#ff9d2e;#4aa8ff;#32e6d0;#ff9d2e" dur="8s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#39e7d1"><animate attributeName="stop-color" values="#39e7d1;#ff9d2e;#4aa8ff;#39e7d1" dur="8s" repeatCount="indefinite"/></stop></linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="360" rx="26" fill="url(#bg)"/>
+<rect x="2" y="2" width="1196" height="356" rx="24" fill="none" stroke="url(#edge)" stroke-width="3"/>
+<g opacity=".16" stroke="#79aaff" stroke-width="1"><path d="M0 70H1200M0 140H1200M0 210H1200M0 280H1200"/><path d="M120 0V360M240 0V360M360 0V360M480 0V360M600 0V360M720 0V360M840 0V360M960 0V360M1080 0V360"/></g>
+<circle cx="1000" cy="178" r="116" fill="none" stroke="#2dd4bf" stroke-opacity=".25" stroke-width="2"><animate attributeName="r" values="108;120;108" dur="5s" repeatCount="indefinite"/></circle>
+<circle cx="1000" cy="178" r="88" fill="none" stroke="#60a5fa" stroke-opacity=".45" stroke-dasharray="8 12"><animateTransform attributeName="transform" type="rotate" from="0 1000 178" to="360 1000 178" dur="28s" repeatCount="indefinite"/></circle>
+<g transform="translate(925 108)" filter="url(#glow)" fill="none" stroke="url(#edge)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 100H111a28 28 0 0 0 2-56 43 43 0 0 0-82-8A32 32 0 0 0 27 100Z"/><path d="m55 68 18-19 18 19M73 50v39"/></g>
+<g fill="#9fb9dc" font-family="monospace" font-size="13" letter-spacing="3"><text x="64" y="72">CLOUD ENGINEERING  /  AUTOMATION  /  RELIABILITY</text></g>
+<text x="60" y="155" fill="#f8fafc" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="700">DINESH SANDILYAN</text>
+<text x="64" y="205" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="600">Senior DevOps Engineer</text>
+<text x="64" y="250" fill="#c7d2e3" font-family="Arial,Helvetica,sans-serif" font-size="19">AWS  •  Terraform  •  Docker  •  ECS  •  CI/CD</text>
+<text x="64" y="291" fill="#8da5c5" font-family="monospace" font-size="15">DESIGNING SYSTEMS THAT SCALE. AUTOMATING WHAT MATTERS.</text>
+<rect x="-360" y="0" width="260" height="360" fill="url(#shine)" transform="skewX(-18)"><animate attributeName="x" values="-360;1320" dur="7s" repeatCount="indefinite"/></rect>
+<circle cx="1138" cy="54" r="4" fill="#fbbf24"><animate attributeName="opacity" values=".25;1;.25" dur="2s" repeatCount="indefinite"/></circle>
+<circle cx="865" cy="302" r="3" fill="#22d3ee"><animate attributeName="opacity" values="1;.2;1" dur="2.7s" repeatCount="indefinite"/></circle>
+</svg>
