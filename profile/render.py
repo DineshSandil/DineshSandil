@@ -33,7 +33,8 @@ def fetch():
             ach[name] = base64.b64encode(urllib.request.urlopen(src, timeout=30).read()).decode()
         html = get(f"https://github.com/users/{USER}/contributions", "text/html")
         days = sorted(re.findall(r'data-date="([\d-]+)"[^>]*data-level="(\d)"', html))
-        d = dict(langs=langs, achievements=ach, days=[int(l) for _, l in days],
+        av = base64.b64encode(urllib.request.urlopen(u["avatar_url"] + "&s=300", timeout=30).read()).decode()
+        d = dict(avatar=av, langs=langs, achievements=ach, days=[int(l) for _, l in days],
                  total=int(re.search(r"([\d,]+)\s+contributions", html).group(1).replace(",", "")))
         json.dump(d, open(DATA, "w"), indent=1)
     except Exception as ex:  # shortcut: keep stale data on API failure, upgrade if staleness matters
@@ -57,22 +58,32 @@ def svg(name, h, body, defs=""):
 def t(x, y, s, fill=TX, size=16, weight=400, extra=""):
     return f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" font-weight="{weight}" {extra}>{e(s)}</text>'
 
-# 1. header: animated CI/CD pipeline
-def header():
-    stages = [("PLAN", VI), ("BUILD", CY), ("TEST", GR), ("DEPLOY", AM), ("OBSERVE", "#F472B6")]
+# 1. header: photo hero with live numbers + pipeline
+def header(d):
     import random
     random.seed(7)
-    b = ''.join(f'<circle cx="{random.randint(20,980)}" cy="{random.randint(20,310)}" r="{random.choice([1.5,2,2.5])}" fill="{random.choice([CY,GR,AM,VI])}" opacity=".5"><animate attributeName="cy" values="{y0};{y0-30};{y0}" dur="{random.randint(5,9)}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".15;.8;.15" dur="{random.randint(3,6)}s" repeatCount="indefinite"/></circle>' for y0 in [random.randint(60,310) for _ in range(40)])
-    b += f'<rect y="6" width="120" height="300" fill="url(#g)" opacity=".06" style="animation:sc 7s linear infinite"/>'
-    b += t(50, 70, "$ whoami", MU, 16)
-    b += t(50, 125, "Dinesh Sandilyan", TX, 54, 700)
+    H = 320
+    b = ''.join(f'<circle cx="{random.randint(20,980)}" cy="{y0}" r="{random.choice([1.5,2,2.5])}" fill="{random.choice([CY,GR,AM,VI])}" opacity=".5"><animate attributeName="cy" values="{y0};{y0-30};{y0}" dur="{random.randint(5,9)}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".15;.8;.15" dur="{random.randint(3,6)}s" repeatCount="indefinite"/></circle>' for y0 in [random.randint(60,H-20) for _ in range(40)])
+    b += f'<rect y="6" width="120" height="{H-30}" fill="url(#g)" opacity=".06" style="animation:sc 7s linear infinite"/>'
+    b += t(50, 70, "$ whoami", MU, 16) + t(50, 125, "Dinesh Sandilyan", TX, 54, 700)
     roles = ["Senior DevOps Engineer", "AWS Infrastructure Builder", "Terraform & IaC Automator", "CI/CD Pipeline Craftsman"]
     for i, r in enumerate(roles):
-        kt = [0, 0, 0, 0, 0]; a = i / 4
+        a = i / 4
         vals = ";".join("1" if a <= k < a + .25 else "0" for k in [x / 20 for x in range(21)])
         b += f'<text x="50" y="165" fill="{CY}" font-size="20" opacity="0">› {e(r)}<animate attributeName="opacity" values="{vals}" dur="12s" repeatCount="indefinite"/></text>'
     b += t(50, 195, "Chennai, India  ·  shipping reliable infrastructure, one pipeline at a time", MU, 14)
-    x0, step, y = 110, 195, 260
+    # avatar with spinning rings + radar sweep
+    cx, cy = 830, 140
+    b += f'<defs><clipPath id="av"><circle cx="{cx}" cy="{cy}" r="68"/></clipPath><linearGradient id="rd" x1="0" x2="1"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset="1" stop-color="{CY}" stop-opacity=".55"/></linearGradient></defs>'
+    b += f'<image x="{cx-68}" y="{cy-68}" width="136" height="136" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{d["avatar"]}"/>'
+    b += f'<g><path d="M{cx},{cy} L{cx+68},{cy} A68,68 0 0 0 {cx+68*0.5:.0f},{cy-59} Z" fill="url(#rd)" clip-path="url(#av)"><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="4s" repeatCount="indefinite"/></path></g>'
+    b += f'<circle cx="{cx}" cy="{cy}" r="72" fill="none" stroke="{CY}" stroke-width="3" filter="url(#glow)"/>'
+    b += f'<circle cx="{cx}" cy="{cy}" r="88" fill="none" stroke="{GR}" stroke-width="3" stroke-dasharray="6 14" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/></circle>'
+    b += f'<circle cx="{cx}" cy="{cy}" r="104" fill="none" stroke="{AM}" stroke-width="2" stroke-dasharray="30 22 4 22" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="22s" repeatCount="indefinite"/></circle>'
+    b += f'<circle cx="{cx+72}" cy="{cy+50}" r="9" fill="{GR}" stroke="{PANEL}" stroke-width="3"><animate attributeName="opacity" values="1;.4;1" dur="2s" repeatCount="indefinite"/></circle>'
+    # pipeline
+    stages = [("PLAN", VI), ("BUILD", CY), ("TEST", GR), ("DEPLOY", AM), ("OBSERVE", "#F472B6")]
+    x0, step, y = 110, 195, 285
     b += f'<line x1="{x0}" y1="{y}" x2="{x0+4*step}" y2="{y}" stroke="{LINE}" stroke-width="4"/>'
     b += f'<line x1="{x0}" y1="{y}" x2="{x0+4*step}" y2="{y}" stroke="url(#g)" stroke-width="4" stroke-dasharray="14 12"><animate attributeName="stroke-dashoffset" from="52" to="0" dur="2s" repeatCount="indefinite"/></line>'
     for i, (n, c) in enumerate(stages):
@@ -81,7 +92,7 @@ def header():
         b += f'<text x="{x}" y="{y+5}" fill="{c}" font-size="14" text-anchor="middle" font-weight="700">✓</text>'
         b += f'<text x="{x}" y="{y+42}" fill="{TX}" font-size="13" text-anchor="middle" letter-spacing="2">{n}</text>'
     b += f'<circle r="7" fill="{TX}" filter="url(#glow)"><animateMotion dur="5s" repeatCount="indefinite" path="M{x0},{y} L{x0+4*step},{y}"/></circle>'
-    svg("01-header.svg", 330, b)
+    svg("01-header.svg", H + 40, b)
 
 # 2. about as Terraform
 def about():
@@ -109,27 +120,37 @@ def about():
     b += f'<rect x="40" y="{y-14}" width="9" height="18" fill="{CY}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>'
     svg("02-about.svg", y + 24, b)
 
-# 3. stack
-def stack():
-    groups = [
-        ("CLOUD", CY, ["AWS", "EC2", "S3", "VPC", "IAM", "Route53"]),
-        ("IaC", "#60A5FA", ["Terraform", "Ansible"]),
-        ("CONTAINERS", VI, ["Docker", "Amazon ECS"]),
-        ("CI/CD", GR, ["Jenkins", "GitHub Actions", "AWS CodePipeline"]),
-        ("OBSERVABILITY", AM, ["Grafana", "Prometheus", "CloudWatch", "New Relic"]),
-        ("SYSTEMS", "#F472B6", ["Linux", "Bash", "Git", "Nginx", "AWS WAF"]),
+# orbiting tech stack
+def icon(slug):
+    return base64.b64encode(open(os.path.join(os.path.dirname(__file__), "icons", slug + ".svg"), "rb").read()).decode()
+
+def orbit():
+    rings = [  # (rx, ry, seconds, direction, color, label, items) — item is icon slug or ("AWS badge text", name)
+        (170, 62, 26, 1, VI, "IaC & CONTAINERS", ["terraform", "ansible", "docker", ("ECS", "Amazon ECS")]),
+        (300, 108, 38, 0, GR, "CI/CD & SYSTEMS", ["jenkins", "githubactions", "git", "linux", "nginx", "gnubash"]),
+        (430, 154, 52, 1, AM, "OBSERVABILITY & AWS", ["grafana", "prometheus", "newrelic", ("CW", "CloudWatch"), ("WAF", "AWS WAF"), ("CP", "CodePipeline")]),
     ]
-    b = t(40, 50, "// tech_stack.yaml", MU, 14)
-    y = 90
-    for gi, (name, c, items) in enumerate(groups):
-        b += t(40, y + 22, name, c, 13, 700, 'letter-spacing="2"')
-        x = 230
-        for j, it in enumerate(items):
-            w = len(it) * 9.5 + 32
-            b += f'<g>{replay((gi*3+j)*0.18)}<g class="fl" style="animation-delay:{(gi+j)*0.4}s"><rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="{BG}" stroke="{c}" stroke-opacity=".7"/>{t(x+w/2, y+22, it, TX, 14, extra="text-anchor=%smiddle%s" % (chr(34), chr(34)))}</g></g>'
-            x += w + 12
-        y += 56
-    svg("03-stack.svg", y + 20, b)
+    names = {"githubactions": "GitHub Actions", "gnubash": "Bash", "newrelic": "New Relic"}
+    cx, cy = 500, 215
+    b = t(40, 45, "// tech_stack — always shipping", MU, 14)
+    for rx, ry, dur, d, c, lab, items in rings:
+        path = f"M{cx-rx},{cy} a{rx},{ry} 0 1,{d} {2*rx},0 a{rx},{ry} 0 1,{d} {-2*rx},0"
+        b += f'<path d="{path}" fill="none" stroke="{c}" stroke-opacity=".35" stroke-dasharray="3 7"/>'
+        n = len(items)
+        for k, it in enumerate(items):
+            b += f'<g><animateMotion dur="{dur}s" begin="-{k*dur/n:.1f}s" repeatCount="indefinite" path="{path}"/>'
+            if isinstance(it, tuple):
+                b += f'<circle r="21" fill="{BG}" stroke="{c}" stroke-width="2"/>' + t(0, 4, it[0], "#FF9900", 11, 700, 'text-anchor="middle"') + t(0, 38, it[1], MU, 10, extra='text-anchor="middle"')
+            else:
+                b += f'<circle r="21" fill="#E2E8F0" stroke="{c}" stroke-width="2"/><image x="-12" y="-12" width="24" height="24" href="data:image/svg+xml;base64,{icon(it)}"/>' + t(0, 38, names.get(it, it.capitalize()), MU, 10, extra='text-anchor="middle"')
+            b += '</g>'
+    # core
+    b += f'<circle cx="{cx}" cy="{cy}" r="44" fill="{BG}" stroke="#FF9900" stroke-width="3" filter="url(#glow)"><animate attributeName="r" values="42;47;42" dur="3s" repeatCount="indefinite"/></circle>'
+    b += t(cx, cy + 8, "AWS", "#FF9900", 24, 700, 'text-anchor="middle"')
+    for i, (rx, ry, dur, d, c, lab, items) in enumerate(rings):
+        b += f'<circle cx="{60+i*300}" cy="415" r="5" fill="{c}"/>' + t(72 + i * 300, 419, lab, MU, 12, extra='letter-spacing="1"')
+    b += t(500, 450, "EC2 · S3 · VPC · IAM · Route53 · ECS/Fargate · CodePipeline · WAF · CloudWatch", TX, 13, extra='text-anchor="middle"')
+    svg("03-stack.svg", 475, b)
 
 # 4. certifications
 def certs():
@@ -212,7 +233,8 @@ def footer():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     d = fetch()
-    for f in (header, about, terminal, stack, certs, footer):
+    for f in (about, orbit, terminal, certs, footer):
         f()
+    header(d)
     for f in (languages, achievements, heatmap):
         f(d)
