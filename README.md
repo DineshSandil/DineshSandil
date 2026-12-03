@@ -1,76 +1,46 @@
-<!-- Dinesh Sandilyan | Premium animated DevOps profile -->
+<!-- Dinesh Sandilyan | Reference-style cloud engineering dashboard -->
 <div align="center">
-  <img src="./assets/devops-hero.svg" width="100%" alt="Dinesh Sandilyan — Senior DevOps Engineer" />
+  <img src="./assets/profile-dashboard.svg" width="100%" alt="Dinesh Sandilyan — animated Cloud and DevOps engineering dashboard" />
 </div>
 
-<br/>
-
-<table>
-  <tr>
-    <td width="190" align="center" valign="middle">
-      <img src="https://avatars.githubusercontent.com/u/45551038?v=4" width="160" alt="Dinesh Sandilyan GitHub profile photo" />
-      <br/><br/>
-      <a href="https://github.com/DineshSandil"><img src="https://img.shields.io/badge/GITHUB-DineshSandil-111827?style=for-the-badge&logo=github" alt="GitHub profile" /></a>
-    </td>
-    <td valign="middle">
-      <h2>Building dependable cloud platforms.</h2>
-      <p>Senior DevOps Engineer focused on AWS infrastructure, automation, container platforms, CI/CD and production reliability.</p>
-      <p>
-        <a href="https://www.dineshsandilyan.com"><img src="https://img.shields.io/badge/Portfolio-Visit-2563EB?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-        <a href="https://www.linkedin.com/in/dinesh-sandilyan"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-        <a href="mailto:dineshsandil05@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20hello-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-      </p>
-      <p>
-        <img src="https://komarev.com/ghpvc/?username=DineshSandil&label=PROFILE%20VIEWS&color=0EA5E9&style=flat-square" alt="Profile views" />
-        <img src="https://img.shields.io/badge/Chennai-India-14B8A6?style=flat-square&logo=googlemaps&logoColor=white" alt="Location" />
-      </p>
-    </td>
-  </tr>
-</table>
-
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&pause=1200&color=67E8F9&center=true&vCenter=true&width=760&height=42&lines=Automating+AWS+infrastructure+with+Terraform;Building+resilient+ECS+and+Docker+platforms;Engineering+CI%2FCD+and+release+automation;Improving+observability+and+cloud+security" alt="Animated DevOps focus" />
+
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.dineshsandilyan.com)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dinesh-sandilyan)
+[![Email](https://img.shields.io/badge/EMAIL-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dineshsandil05@gmail.com)
+
 </div>
 
----
-
-## 01 / Engineering focus
-
-| **CLOUD & INFRASTRUCTURE** | **PLATFORM & DELIVERY** | **RELIABILITY & SECURITY** |
-|:---|:---|:---|
-| AWS · EC2 · S3 · VPC · IAM | Docker · Amazon ECS · Fargate | CloudWatch · New Relic |
-| Terraform · Ansible | Jenkins · GitHub Actions | Prometheus · Grafana |
-| Route 53 · CloudFront · WAF | AWS CodePipeline · CI/CD | IAM · WAF · SSL automation |
-| PostgreSQL · RDS | Linux · Bash · Git | Monitoring · Incident response |
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=aws,terraform,docker,kubernetes,ansible,jenkins,githubactions,grafana,prometheus,linux,bash,git&perline=6" alt="Technology stack" />
-</div>
-
-## 02 / GitHub at a glance
+## GitHub activity
 
 <div align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=DineshSandil&show_icons=true&hide_border=true&bg_color=0B1220&title_color=67E8F9&text_color=DCE7F5&icon_color=F59E0B&rank_icon=github" height="170" alt="GitHub statistics" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DineshSandil&layout=compact&hide_border=true&bg_color=0B1220&title_color=67E8F9&text_color=DCE7F5&langs_count=6" height="170" alt="Most used languages" />
 </div>
 
-## 03 / 3D contribution activity
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=DineshSandil&theme=tokyonight&hide_border=true&background=0B1220&ring=67E8F9&fire=F59E0B&currStreakLabel=67E8F9" width="80%" alt="GitHub contribution streak" />
+</div>
+
+## 3D contribution graph
 
 <div align="center">
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="Dark animated 3D GitHub contribution activity" />
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D GitHub contribution graph" />
 </div>
 
-## 04 / Certifications
+## About and engineering experience
 
-<div>
-  <img src="https://img.shields.io/badge/AWS-Cloud_Practitioner-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS Cloud Practitioner" />
-  <img src="https://img.shields.io/badge/AWS-SysOps_Administrator-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS SysOps Administrator" />
-  <img src="https://img.shields.io/badge/Cisco-CCNA-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white" alt="Cisco CCNA" />
-</div>
+Senior DevOps Engineer focused on AWS infrastructure, Terraform, Docker, Amazon ECS/Fargate, CI/CD, PostgreSQL, observability and cloud security. Based in Chennai, India.
 
-## 05 / Notes from production
+**Core technologies:** AWS · Terraform · Docker · ECS · Kubernetes · Jenkins · GitHub Actions · CloudWatch · Prometheus · Grafana · New Relic · PostgreSQL
 
-I share practical engineering notes, implementation guides and lessons learned at [dineshsandilyan.com](https://www.dineshsandilyan.com).
+## Certifications
+
+- AWS Cloud Practitioner
+- AWS SysOps Administrator
+- Cisco CCNA
+
+## Engineering notes
 
 - [Rolling vs Blue-Green vs Canary: Choosing the Right Deployment Strategy](https://www.dineshsandilyan.com/blogs/deployment-strategies-rolling-vs-blue-green-vs-canary.html)
 - [Configure a Snowflake Storage Integration to Access Amazon S3](https://www.dineshsandilyan.com/blogs/snowflake-s3-storage-integration.html)
@@ -82,12 +52,7 @@ I share practical engineering notes, implementation guides and lessons learned a
 ---
 
 <div align="center">
-  <h3>Automate boldly. Build reliably. Keep learning.</h3>
-  <a href="https://www.dineshsandilyan.com">PORTFOLIO</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/dinesh-sandilyan">LINKEDIN</a> &nbsp;·&nbsp;
-  <a href="mailto:dineshsandil05@gmail.com">LET'S CONNECT</a>
-  <br/><br/>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,50:164E63,100:0EA5E9&height=110&section=footer" width="100%" alt="Animated footer" />
+  <b>Automate boldly. Build reliably. Keep learning.</b>
 </div>
 
-<!-- Projects & interests intentionally excluded. -->
+<!-- Projects & interests section intentionally omitted, as requested. -->
