@@ -11,8 +11,8 @@
 <p align="center"><img src="./profile/cards/04-certs.svg" width="100%" alt="AWS Cloud Practitioner, AWS SysOps Administrator, Cisco CCNA" /></p>
 
 <p align="center"><img src="./profile/cards/06-terminal.svg" width="100%" alt="Terminal running a deployment" /></p>
-<p align="center"><img src="./profile/cards/07-stats.svg" width="100%" alt="GitHub stats" /></p>
 <p align="center"><img src="./profile/cards/08-languages.svg" width="100%" alt="Top languages" /></p>
+<p align="center"><img src="./profile/cards/10-achievements.svg" width="100%" alt="GitHub achievements: YOLO, Pull Shark" /></p>
 <p align="center"><img src="./profile/cards/09-heatmap.svg" width="100%" alt="Contribution graph" /></p>
 
 ## ✍️ Latest from my blog

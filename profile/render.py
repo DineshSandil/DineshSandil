@@ -1,5 +1,5 @@
 """Generates the animated SVG cards used by README.md. Run: python3 profile/render.py"""
-import json, os, re, urllib.request
+import base64, json, os, re, urllib.request
 from html import escape as e
 USER = "DineshSandil"
 DATA = os.path.join(os.path.dirname(__file__), "stats.json")
@@ -27,12 +27,13 @@ def fetch():
                 continue
             for k, v in json.loads(get(r["languages_url"])).items():
                 langs[k] = langs.get(k, 0) + v
-        q = lambda x: json.loads(get(f"https://api.github.com/search/{x}"))["total_count"]
+        prof = get(f"https://github.com/{USER}", "text/html")
+        ach = {}
+        for src, name in re.findall(r'<img src="(https://github\.githubassets\.com/assets/[^"]+)"[^>]*alt="Achievement: ([^"]+)"', prof):
+            ach[name] = base64.b64encode(urllib.request.urlopen(src, timeout=30).read()).decode()
         html = get(f"https://github.com/users/{USER}/contributions", "text/html")
         days = sorted(re.findall(r'data-date="([\d-]+)"[^>]*data-level="(\d)"', html))
-        d = dict(repos=u["public_repos"], followers=u["followers"], stars=sum(r["stargazers_count"] for r in repos),
-                 commits=q(f"commits?q=author:{USER}"), prs=q(f"issues?q=author:{USER}+type:pr"),
-                 issues=q(f"issues?q=author:{USER}+type:issue"), langs=langs, days=[int(l) for _, l in days],
+        d = dict(langs=langs, achievements=ach, days=[int(l) for _, l in days],
                  total=int(re.search(r"([\d,]+)\s+contributions", html).group(1).replace(",", "")))
         json.dump(d, open(DATA, "w"), indent=1)
     except Exception as ex:  # shortcut: keep stale data on API failure, upgrade if staleness matters
@@ -151,20 +152,7 @@ def terminal():
     b += f'<rect x="40" y="{85+len(seq)*27-14}" width="9" height="17" fill="{CY}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>'
     svg("06-terminal.svg", 85 + len(seq) * 27 + 20, b)
 
-# stats + languages (live data)
-def stats(d):
-    rows = [("Commits", d["commits"], CY), ("Pull requests", d["prs"], VI), ("Issues", d["issues"], AM),
-            ("Repositories", d["repos"], GR), ("Stars", d["stars"], "#F472B6"), ("Followers", d["followers"], "#60A5FA")]
-    m = max(max(v for _, v, _ in rows), 1)
-    b = t(40, 50, "// github_stats", MU, 14) + t(960, 50, f"{d['total']} contributions in the last year", CY, 14, extra='text-anchor="end"')
-    for i, (n, v, c) in enumerate(rows):
-        y = 90 + i * 40
-        w = max(8, 480 * v / m)
-        b += t(40, y + 17, n, TX, 15) + f'<rect x="200" y="{y}" width="480" height="22" rx="11" fill="{BG}"/>'
-        b += f'<rect class="gw" x="200" y="{y}" width="{w:.0f}" height="22" rx="11" fill="{c}" style="animation-delay:{i*.15}s"/>'
-        b += t(700, y + 17, f"{v:,}", c, 18, 700)
-    svg("07-stats.svg", 90 + len(rows) * 40 + 20, b)
-
+# languages (live data)
 def languages(d):
     tot = sum(d["langs"].values()) or 1
     top = sorted(d["langs"].items(), key=lambda kv: -kv[1])[:6]
@@ -179,6 +167,25 @@ def languages(d):
         cx, cy = 40 + (i % 3) * 310, 130 + (i // 3) * 34
         b += f'<circle cx="{cx+6}" cy="{cy-5}" r="6" fill="{cols[i]}" class="wv" style="animation-delay:{i*.3}s"/>' + t(cx+22, cy, f"{n}  {100*v/tot:.1f}%", TX, 15)
     svg("08-languages.svg", 205, b)
+
+BLURB = {"YOLO": "Merged a pull request without a review", "Pull Shark": "Opened pull requests that got merged",
+         "Quickdraw": "Closed an issue or PR within 5 minutes", "Starstruck": "Created a repo that earned stars",
+         "Galaxy Brain": "Answered discussions that were accepted", "Pair Extraordinaire": "Co-authored merged pull requests"}
+
+def achievements(d):
+    ach = d.get("achievements", {})
+    if not ach:
+        return
+    b = t(40, 50, "// achievements", MU, 14)
+    for i, (n, png) in enumerate(ach.items()):
+        x = 40 + i * 310
+        b += f'<g class="r" style="animation-delay:{i*.2}s"><rect x="{x}" y="72" width="290" height="132" rx="14" fill="{BG}" stroke="{LINE}" stroke-width="2"/>'
+        b += f'<g class="fl" style="animation-delay:{i*.7}s"><circle cx="{x+60}" cy="132" r="44" fill="{AM}" opacity=".12" class="wv"/><image x="{x+20}" y="92" width="80" height="80" href="data:image/png;base64,{png}"/></g>'
+        b += t(x+118, 125, n, TX, 18, 700)
+        for j, ln in enumerate(re.findall(r".{1,19}(?:\s|$)", BLURB.get(n, "GitHub achievement"))):
+            b += t(x+118, 148 + j * 18, ln.strip(), MU, 13)
+        b += '</g>'
+    svg("10-achievements.svg", 228, b)
 
 # animated contribution heatmap (a wave of light sweeps across it)
 def heatmap(d):
@@ -203,5 +210,5 @@ if __name__ == "__main__":
     d = fetch()
     for f in (header, about, terminal, stack, certs, footer):
         f()
-    for f in (stats, languages, heatmap):
+    for f in (languages, achievements, heatmap):
         f(d)
