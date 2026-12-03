@@ -2,6 +2,10 @@ name: Refresh animated GitHub profile cards
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "profile/render.py"
+      - ".github/workflows/profile-cards.yml"
   schedule:
     - cron: "23 18 * * *"
   push:
@@ -29,6 +33,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 profile/render.py
       - name: Commit refreshed cards
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
