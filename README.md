@@ -1,16 +1,4 @@
-<!-- Animated header -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=230&section=header&text=Dinesh%20Sandilyan&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Senior%20DevOps%20Engineer&descSize=20&descAlignY=58" alt="Dinesh Sandilyan - Senior DevOps Engineer" />
-</div>
-
-<!-- Typing animation -->
-<div align="center">
-  <a href="https://www.dineshsandilyan.com">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=7AA2F7&center=true&vCenter=true&width=640&height=40&lines=Building+reliable+AWS+infrastructure;Automating+deployments+with+Terraform+%26+CI%2FCD;Running+containers+on+Amazon+ECS;Turning+alert+noise+into+useful+signals" alt="Typing animation" />
-  </a>
-</div>
-
-<br>
+<p align="center"><img src="./profile/cards/01-header.svg" width="100%" alt="Dinesh Sandilyan — Senior DevOps Engineer" /></p>
 
 <p align="center">
   <a href="https://www.dineshsandilyan.com"><img src="https://img.shields.io/badge/Portfolio-dineshsandilyan.com-7aa2f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
@@ -18,54 +6,13 @@
   <a href="mailto:dineshsandil05@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Location-Chennai%2C%20India-9ece6a?style=flat-square&logo=googlemaps&logoColor=white" alt="Location" />
-  <img src="https://img.shields.io/badge/Focus-AWS%20%C2%B7%20Terraform%20%C2%B7%20CI%2FCD-bb9af7?style=flat-square" alt="Focus" />
-  <img src="https://img.shields.io/badge/Open%20to-Roles%20%C2%B7%20Consulting%20%C2%B7%20Collabs-7dcfff?style=flat-square" alt="Open to" />
-</p>
-
----
-
-## 👨‍💻 About me
-
-```bash
-$ cat about.json
-{
-  "name": "Dinesh Sandilyan",
-  "role": "Senior DevOps Engineer",
-  "location": "Chennai, India",
-  "experience": "10 years in infrastructure, 7 in DevOps",
-  "focus": ["AWS", "Terraform", "Docker & ECS", "CI/CD", "Observability"],
-  "open_to": ["senior DevOps roles", "consulting", "collaborations"]
-}
-```
-
-## 🛠️ Tech stack
+<p align="center"><img src="./profile/cards/02-about.svg" width="100%" alt="About me, written as Terraform" /></p>
+<p align="center"><img src="./profile/cards/03-stack.svg" width="100%" alt="Tech stack" /></p>
+<p align="center"><img src="./profile/cards/04-certs.svg" width="100%" alt="AWS Cloud Practitioner, AWS SysOps Administrator, Cisco CCNA" /></p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=aws,terraform,ansible,docker,jenkins,githubactions,grafana,prometheus,linux,bash,git,nginx&perline=12" alt="Tech stack icons" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Amazon_ECS-FF9900?style=flat-square&logo=amazonecs&logoColor=white" alt="Amazon ECS" />
-  <img src="https://img.shields.io/badge/AWS_CodePipeline-527FFF?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS CodePipeline" />
-  <img src="https://img.shields.io/badge/CloudWatch-FF4F8B?style=flat-square&logo=amazoncloudwatch&logoColor=white" alt="CloudWatch" />
-  <img src="https://img.shields.io/badge/New_Relic-008C99?style=flat-square&logo=newrelic&logoColor=white" alt="New Relic" />
-  <img src="https://img.shields.io/badge/AWS_WAF-DD344C?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS WAF" />
-</p>
-
-| ☁️ Cloud & IaC | 📦 Containers | 🔄 CI/CD | 📊 Observability |
-|---|---|---|---|
-| AWS (EC2, S3, VPC, IAM, Route53) | Docker | Jenkins | Grafana |
-| Terraform | Amazon ECS | GitHub Actions | Prometheus |
-| Ansible | | AWS CodePipeline | CloudWatch · New Relic |
-
-## 🎓 Certifications
-
-<p>
-  <img src="https://img.shields.io/badge/AWS-Cloud_Practitioner-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS Cloud Practitioner" />
-  <img src="https://img.shields.io/badge/AWS-SysOps_Administrator-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS SysOps Administrator" />
-  <img src="https://img.shields.io/badge/Cisco-CCNA-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white" alt="Cisco CCNA" />
+  <img src="https://github-readme-stats.vercel.app/api?username=DineshSandil&show_icons=true&hide_border=true&bg_color=111A2E&title_color=22D3EE&text_color=E2E8F0&icon_color=FBBF24" height="170" alt="GitHub stats" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DineshSandil&layout=compact&hide_border=true&bg_color=111A2E&title_color=22D3EE&text_color=E2E8F0" height="170" alt="Top languages" />
 </p>
 
 ## ✍️ Latest from my blog
@@ -79,14 +26,4 @@ I write about what I learn from production work at [dineshsandilyan.com](https:/
 - [Using AWS ECS Spot Capacity Providers with Terraform](https://www.dineshsandilyan.com/blogs/aws-ecs-spot-instances.html)
 - [SSL Certificate Monitoring: Prevent Outages Before They Happen](https://www.dineshsandilyan.com/blogs/ssl-certificate-monitoring.html)
 
-## 🤝 Let's connect
-
-<p align="center">
-  <a href="https://www.dineshsandilyan.com"><img src="https://img.shields.io/badge/Visit_my_portfolio-7aa2f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit my portfolio" /></a>
-  <a href="mailto:dineshsandil05@gmail.com"><img src="https://img.shields.io/badge/Say_hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email me" /></a>
-</p>
-
-<!-- Animated footer -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer" alt="Footer wave" />
-</div>
+<p align="center"><img src="./profile/cards/05-footer.svg" width="100%" alt="Thanks for stopping by" /></p>
