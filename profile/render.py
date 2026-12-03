@@ -34,7 +34,7 @@ def fetch():
         html = get(f"https://github.com/users/{USER}/contributions", "text/html")
         days = sorted(re.findall(r'data-date="([\d-]+)"[^>]*data-level="(\d)"', html))
         av = base64.b64encode(urllib.request.urlopen(u["avatar_url"] + "&s=300", timeout=30).read()).decode()
-        d = dict(avatar=av, repos=u["public_repos"], followers=u["followers"], langs=langs, achievements=ach, days=[int(l) for _, l in days],
+        d = dict(avatar=av, langs=langs, achievements=ach, days=[int(l) for _, l in days],
                  total=int(re.search(r"([\d,]+)\s+contributions", html).group(1).replace(",", "")))
         json.dump(d, open(DATA, "w"), indent=1)
     except Exception as ex:  # shortcut: keep stale data on API failure, upgrade if staleness matters
@@ -62,7 +62,7 @@ def t(x, y, s, fill=TX, size=16, weight=400, extra=""):
 def header(d):
     import random
     random.seed(7)
-    H = 400
+    H = 320
     b = ''.join(f'<circle cx="{random.randint(20,980)}" cy="{y0}" r="{random.choice([1.5,2,2.5])}" fill="{random.choice([CY,GR,AM,VI])}" opacity=".5"><animate attributeName="cy" values="{y0};{y0-30};{y0}" dur="{random.randint(5,9)}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".15;.8;.15" dur="{random.randint(3,6)}s" repeatCount="indefinite"/></circle>' for y0 in [random.randint(60,H-20) for _ in range(40)])
     b += f'<rect y="6" width="120" height="{H-30}" fill="url(#g)" opacity=".06" style="animation:sc 7s linear infinite"/>'
     b += t(50, 70, "$ whoami", MU, 16) + t(50, 125, "Dinesh Sandilyan", TX, 54, 700)
@@ -72,9 +72,6 @@ def header(d):
         vals = ";".join("1" if a <= k < a + .25 else "0" for k in [x / 20 for x in range(21)])
         b += f'<text x="50" y="165" fill="{CY}" font-size="20" opacity="0">› {e(r)}<animate attributeName="opacity" values="{vals}" dur="12s" repeatCount="indefinite"/></text>'
     b += t(50, 195, "Chennai, India  ·  shipping reliable infrastructure, one pipeline at a time", MU, 14)
-    for i, (n, v, c) in enumerate([("repositories", d["repos"], GR), ("followers", d["followers"], CY), ("contributions / yr", d["total"], AM)]):
-        x = 50 + i * 190
-        b += f'<g class="r" style="animation-delay:{i*.2}s">' + t(x, 250, f"{v:,}", c, 34, 700) + t(x, 272, n, MU, 12) + '</g>'
     # avatar with spinning rings + radar sweep
     cx, cy = 830, 140
     b += f'<defs><clipPath id="av"><circle cx="{cx}" cy="{cy}" r="68"/></clipPath><linearGradient id="rd" x1="0" x2="1"><stop offset="0" stop-color="{CY}" stop-opacity="0"/><stop offset="1" stop-color="{CY}" stop-opacity=".55"/></linearGradient></defs>'
@@ -86,7 +83,7 @@ def header(d):
     b += f'<circle cx="{cx+72}" cy="{cy+50}" r="9" fill="{GR}" stroke="{PANEL}" stroke-width="3"><animate attributeName="opacity" values="1;.4;1" dur="2s" repeatCount="indefinite"/></circle>'
     # pipeline
     stages = [("PLAN", VI), ("BUILD", CY), ("TEST", GR), ("DEPLOY", AM), ("OBSERVE", "#F472B6")]
-    x0, step, y = 110, 195, 340
+    x0, step, y = 110, 195, 285
     b += f'<line x1="{x0}" y1="{y}" x2="{x0+4*step}" y2="{y}" stroke="{LINE}" stroke-width="4"/>'
     b += f'<line x1="{x0}" y1="{y}" x2="{x0+4*step}" y2="{y}" stroke="url(#g)" stroke-width="4" stroke-dasharray="14 12"><animate attributeName="stroke-dashoffset" from="52" to="0" dur="2s" repeatCount="indefinite"/></line>'
     for i, (n, c) in enumerate(stages):
@@ -95,7 +92,7 @@ def header(d):
         b += f'<text x="{x}" y="{y+5}" fill="{c}" font-size="14" text-anchor="middle" font-weight="700">✓</text>'
         b += f'<text x="{x}" y="{y+42}" fill="{TX}" font-size="13" text-anchor="middle" letter-spacing="2">{n}</text>'
     b += f'<circle r="7" fill="{TX}" filter="url(#glow)"><animateMotion dur="5s" repeatCount="indefinite" path="M{x0},{y} L{x0+4*step},{y}"/></circle>'
-    svg("01-header.svg", H + 50, b)
+    svg("01-header.svg", H + 40, b)
 
 # 2. about as Terraform
 def about():
