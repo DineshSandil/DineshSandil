@@ -54,18 +54,10 @@
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DineshSandil&layout=compact&hide_border=true&bg_color=0B1220&title_color=67E8F9&text_color=DCE7F5&langs_count=6" height="170" alt="Most used languages" />
 </div>
 
-## 03 / Contribution activity
+## 03 / 3D contribution activity
 
 <div align="center">
-  <img src="./profile-3d-contrib/profile-green-animate.svg" width="100%" alt="Animated 3D GitHub contribution calendar" />
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DineshSandil/DineshSandil/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DineshSandil/DineshSandil/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/DineshSandil/DineshSandil/output/github-contribution-grid-snake.svg" width="100%" alt="Animated contribution snake" />
-  </picture>
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="Dark animated 3D GitHub contribution activity" />
 </div>
 
 ## 04 / Certifications
