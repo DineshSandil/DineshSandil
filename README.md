@@ -10,10 +10,10 @@
 <p align="center"><img src="./profile/cards/03-stack.svg" width="100%" alt="Tech stack" /></p>
 <p align="center"><img src="./profile/cards/04-certs.svg" width="100%" alt="AWS Cloud Practitioner, AWS SysOps Administrator, Cisco CCNA" /></p>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=DineshSandil&show_icons=true&hide_border=true&bg_color=111A2E&title_color=22D3EE&text_color=E2E8F0&icon_color=FBBF24" height="170" alt="GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DineshSandil&layout=compact&hide_border=true&bg_color=111A2E&title_color=22D3EE&text_color=E2E8F0" height="170" alt="Top languages" />
-</p>
+<p align="center"><img src="./profile/cards/06-terminal.svg" width="100%" alt="Terminal running a deployment" /></p>
+<p align="center"><img src="./profile/cards/07-stats.svg" width="100%" alt="GitHub stats" /></p>
+<p align="center"><img src="./profile/cards/08-languages.svg" width="100%" alt="Top languages" /></p>
+<p align="center"><img src="./profile/cards/09-heatmap.svg" width="100%" alt="Contribution graph" /></p>
 
 ## ✍️ Latest from my blog
 
