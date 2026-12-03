@@ -40,6 +40,10 @@ def fetch():
         print("fetch failed, using cached stats.json:", ex)
     return json.load(open(DATA))
 
+def replay(at, cyc=14.0):
+    a = at / cyc
+    return f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{a:.4f};{a+.03:.4f};.93;1" dur="{cyc}s" repeatCount="indefinite"/>'
+
 def svg(name, h, body, defs=""):
     s = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}">
 <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="{CY}"/><stop offset=".5" stop-color="{GR}"/><stop offset="1" stop-color="{AM}"/></linearGradient>
@@ -100,7 +104,7 @@ def about():
         for s, c in ln:
             spans += f'<tspan fill="{c}">{e(s)}</tspan>'
         sp = ''.join(f'<tspan fill="{c}" xml:space="preserve">{e(s)}</tspan>' for s, c in ln)
-        b += f'<text x="{x}" y="{y}" font-size="16" xml:space="preserve" class="r" style="animation-delay:{i*0.35}s"><tspan fill="{MU}">{i+1:>2}  </tspan>{sp}</text>'
+        b += f'<text x="{x}" y="{y}" font-size="16" xml:space="preserve"><tspan fill="{MU}">{i+1:>2}  </tspan>{sp}{replay(i*0.5)}</text>'
         y += 28
     b += f'<rect x="40" y="{y-14}" width="9" height="18" fill="{CY}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>'
     svg("02-about.svg", y + 24, b)
@@ -122,7 +126,7 @@ def stack():
         x = 230
         for j, it in enumerate(items):
             w = len(it) * 9.5 + 32
-            b += f'<g class="r" style="animation-delay:{(gi*3+j)*0.12}s"><g class="fl" style="animation-delay:{(gi+j)*0.4}s"><rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="{BG}" stroke="{c}" stroke-opacity=".7"/>{t(x+w/2, y+22, it, TX, 14, extra="text-anchor=%smiddle%s" % (chr(34), chr(34)))}</g></g>'
+            b += f'<g>{replay((gi*3+j)*0.18)}<g class="fl" style="animation-delay:{(gi+j)*0.4}s"><rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="{BG}" stroke="{c}" stroke-opacity=".7"/>{t(x+w/2, y+22, it, TX, 14, extra="text-anchor=%smiddle%s" % (chr(34), chr(34)))}</g></g>'
             x += w + 12
         y += 56
     svg("03-stack.svg", y + 20, b)
