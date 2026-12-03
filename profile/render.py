@@ -33,7 +33,20 @@ try:
  for d in days[::-1]:
   if d["contributionCount"]:streak+=1
   else:break
-except Exception as ex: print("Contribution data unavailable:",ex)
+except Exception as ex:
+ print("GraphQL contribution data unavailable; trying public contribution endpoint:",ex)
+ try:
+  public=api(f"https://github-contributions-api.jogruber.de/v4/{U}?y=last")
+  total=public.get("total",{}).get("lastYear",0)
+  days=[{"date":d.get("date",""),"contributionCount":d.get("count",0)} for d in public.get("contributions",[])]
+  run=0
+  for d in days:
+   if d["contributionCount"]:run+=1;longest=max(longest,run)
+   else:run=0
+  for d in days[::-1]:
+   if d["contributionCount"]:streak+=1
+   else:break
+ except Exception as fallback: print("Contribution fallback unavailable:",fallback)
 # Hero: profile photo, orbital rings, real profile metrics
 b=panel(1200,310)+t(55,60,"CLOUD  /  AUTOMATION  /  RELIABILITY","k")+t(55,112,user.get("name") or "Dinesh Sandilyan","h")+t(55,153,"Senior DevOps Engineer  •  Chennai, India")+t(55,190,"Engineering reliable cloud platforms.")+t(55,222,"AWS  ·  TERRAFORM  ·  DOCKER  ·  ECS  ·  CI/CD  ·  CLOUD SECURITY","m")
 b+=f'<circle cx="955" cy="150" r="104" fill="none" stroke="{C["blue"]}" stroke-dasharray="3 9" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="0 955 150" to="360 955 150" dur="28s" repeatCount="indefinite"/></circle><circle cx="955" cy="150" r="82" fill="none" stroke="{C["cyan"]}" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="360 955 150" to="0 955 150" dur="20s" repeatCount="indefinite"/></circle><circle cx="955" cy="150" r="63" fill="#091323" stroke="{C["amber"]}" stroke-width="2" filter="url(#glow)"/><clipPath id="p"><circle cx="955" cy="150" r="57"/></clipPath><image href="{e(user.get("avatar_url",""))}" x="898" y="93" width="114" height="114" clip-path="url(#p)"/>'
